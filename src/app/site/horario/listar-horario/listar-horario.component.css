@@ -1,0 +1,252 @@
+.mat-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.mat-card-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--mat-primary);
+  letter-spacing: 0.5px;
+}
+
+.table-responsive {
+  margin-top: 1rem;
+}
+
+.mat-table {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fafbfc;
+}
+
+.mat-header-row, .mat-header-cell {
+  background: #e3f2fd;
+  color: #1565c0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.mat-row {
+  transition: background 0.2s;
+}
+
+.mat-row:hover {
+  background: #e3f2fd33;
+}
+
+.mat-cell, .mat-header-cell {
+  padding: 12px 8px;
+}
+
+.horario-card {
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #fafafa;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.5rem;
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 0.5rem 1rem;
+  text-align: left;
+}
+
+.btn-ir-guardar {
+  margin-top: 2rem;
+  padding: 0.5rem 1.5rem;
+  background: #1976d2;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.btn-ir-guardar:hover {
+  background: #125ea2;
+}
+
+/* Icon Button Styles */
+.mat-icon-button {
+  transition: all 0.2s ease-in-out;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+
+.mat-icon-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mat-icon-button[color="primary"] {
+  color: #1976d2;
+}
+
+.mat-icon-button[color="primary"]:hover {
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+.mat-icon-button[color="accent"] {
+  color: #ff4081;
+}
+
+.mat-icon-button[color="accent"]:hover {
+  background-color: rgba(255, 64, 129, 0.1);
+}
+
+.mat-icon-button[color="warn"] {
+  color: #f44336;
+}
+
+.mat-icon-button[color="warn"]:hover {
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* Node actions container for tree components */
+.node-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+
+/* Table action buttons container */
+.table-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estilos para el contenedor principal */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Estilos para las tarjetas de sección */
+.seccion-card {
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.seccion-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos para los expansion panels */
+mat-expansion-panel {
+  margin-bottom: 1rem;
+  border-radius: 8px;
+}
+
+mat-expansion-panel-header {
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+mat-expansion-panel-header:hover {
+  background-color: #e9ecef;
+}
+
+/* Estilos para el botón de recarga */
+.refresh-button {
+  margin-right: 1rem;
+}
+
+/* Estilos para el estado vacío */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: #6c757d;
+}
+
+.empty-state mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 1rem;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 1rem;
+  }
+  
+  mat-card-header {
+    flex-direction: column;
+    align-items: flex-start !important;
+  }
+  
+  mat-card-header > div {
+    margin-top: 1rem;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+  }
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.seccion-card {
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Estilos para tooltips */
+.mat-mdc-tooltip {
+  font-size: 12px;
+}
+
+/* Estilos para el loading overlay */
+.loading-overlay {
+  position: relative;
+  min-height: 200px;
+}
+
+/* Estilos para mensajes de error */
+.error-message {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  border-radius: 4px;
+  padding: 1rem;
+  margin: 1rem 0;
+  color: #721c24;
+}
+
+/* Estilos globales para el diálogo de horario */
+::ng-deep .horario-dialog-panel {
+  max-width: 95vw !important;
+  max-height: 90vh !important;
+}
+
+::ng-deep .horario-dialog-panel .mat-mdc-dialog-container {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+::ng-deep .horario-dialog-panel .mat-mdc-dialog-surface {
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}

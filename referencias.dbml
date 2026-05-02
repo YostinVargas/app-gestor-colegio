@@ -1,0 +1,181 @@
+Table tbl_estudiante {
+	id_estudiante number [ pk, not null, unique ]
+	nombre varchar2(255)
+	identificacion varchar2(255)
+	apellido varchar2(255)
+	correo varchar2(255)
+	telefono varchar2(255)
+	estado char(1)
+}
+
+Table tbl_profesor {
+	id_profesor number [ pk, not null, unique ]
+	identificacion varchar2(255)
+	nombre varchar2(255)
+	apellido varchar2(255)
+	correo varchar2(255)
+	telefono varchar2(255)
+	estado char(1)
+}
+
+Table tbl_profesor_materia {
+	id_profesor_materia number [ pk, not null, unique ]
+	id_profesor number
+	id_materia number
+}
+
+Table tbl_materia {
+	id_materia number [ pk, not null, unique ]
+	nombre varchar2(255)
+	detalle varchar2(255)
+	estado char(1)
+}
+
+Table tbl_asistencia {
+	id_asistencia number [ pk, unique ]
+	id_reporte number
+	id_tipo_asistencia number
+	id_estudiante_seccion number
+}
+
+Table tbl_reporte {
+	id_reporte number [ pk, not null, unique ]
+	id_leccion number
+	fecha date
+}
+
+Table tbl_seccion {
+	id_seccion number [ pk, not null, unique ]
+	id_grado number
+	id_numero_seccion number
+}
+
+Table tbl_seccion_lectiva {
+	id_seccion_lectiva number [ pk, not null, unique ]
+	id_seccion number
+	anio date
+}
+
+Table tbl_tipo_asistencia {
+	id_tipo_asistencia number [ pk, not null, unique ]
+	nombre varchar2(255)
+}
+
+Table tbl_dia_semana {
+	id_dia_semana number [ pk, not null, unique ]
+	nombre nvarchar2(255)
+}
+
+Table tbl_estudiante_seccion {
+	id_estudiante_seccion number [ pk, not null, unique ]
+	id_estudiante number
+	id_division number
+	id_seccion_lectiva number
+}
+
+Table tbl_bloque_horario {
+	id_bloque number [ pk, not null, unique ]
+	hora_inicio number
+	hora_fin number
+}
+
+Table tbl_horario {
+	id_horario number [ pk, not null, unique ]
+	id_seccion_lectiva number
+}
+
+Table tbl_grado {
+	id_grado number [ pk, not null, unique ]
+	nombre varchar2(255)
+}
+
+Table tbl_numero_seccion {
+	id_numero_seccion number [ pk, not null, unique ]
+	nombre varchar2(255)
+}
+
+Table tbl_division {
+	id_division number [ pk, not null, unique ]
+	nombre varchar2(255)
+}
+
+Table tbl_leccion {
+	id_leccion number [ pk, not null, unique ]
+	id_bloque_horario number
+	id_horario number
+	id_profesor_materia number
+	id_division number
+	id_dia_semana number
+}
+
+Ref fk_tbl_estudiante_id_estudiante_tbl_estudiante_seccion {
+	tbl_estudiante.id_estudiante < tbl_estudiante_seccion.id_estudiante [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_profesor_id_profesor_tbl_profesor_materia {
+	tbl_profesor.id_profesor - tbl_profesor_materia.id_profesor [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_materia_id_materia_tbl_profesor_materia {
+	tbl_materia.id_materia - tbl_profesor_materia.id_materia [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_numero_seccion_id_numero_seccion_tbl_seccion {
+	tbl_numero_seccion.id_numero_seccion - tbl_seccion.id_numero_seccion [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_grado_id_grado_tbl_seccion {
+	tbl_grado.id_grado - tbl_seccion.id_grado [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_tipo_asistencia_id_tipo_asistencia_tbl_asistencia {
+	tbl_tipo_asistencia.id_tipo_asistencia - tbl_asistencia.id_tipo_asistencia [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_dia_semana_id_dia_semana_tbl_leccion {
+	tbl_dia_semana.id_dia_semana - tbl_leccion.id_dia_semana [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_horario_id_horario_tbl_leccion {
+	tbl_horario.id_horario - tbl_leccion.id_horario [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_profesor_materia_id_profesor_materia_tbl_leccion {
+	tbl_profesor_materia.id_profesor_materia - tbl_leccion.id_profesor_materia [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_bloque_horario_id_bloque_tbl_leccion {
+	tbl_bloque_horario.id_bloque - tbl_leccion.id_bloque_horario [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_division_id_division_tbl_leccion {
+	tbl_division.id_division - tbl_leccion.id_division [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_seccion_id_seccion_tbl_seccion_lectiva {
+	tbl_seccion.id_seccion - tbl_seccion_lectiva.id_seccion [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_seccion_lectiva_id_seccion_lectiva_tbl_estudiante_seccion {
+	tbl_seccion_lectiva.id_seccion_lectiva - tbl_estudiante_seccion.id_seccion_lectiva [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_division_id_division_tbl_estudiante_seccion {
+	tbl_division.id_division - tbl_estudiante_seccion.id_division [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_reporte_id_reporte_tbl_asistencia {
+	tbl_reporte.id_reporte - tbl_asistencia.id_reporte [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_estudiante_seccion_id_estudiante_seccion_tbl_asistencia {
+	tbl_estudiante_seccion.id_estudiante_seccion - tbl_asistencia.id_estudiante_seccion [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_seccion_lectiva_id_seccion_lectiva_tbl_horario {
+	tbl_seccion_lectiva.id_seccion_lectiva - tbl_horario.id_seccion_lectiva [ delete: no action, update: no action ]
+}
+
+Ref fk_tbl_leccion_id_leccion_tbl_reporte {
+	tbl_leccion.id_leccion - tbl_reporte.id_leccion [ delete: no action, update: no action ]
+}

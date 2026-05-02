@@ -1,0 +1,132 @@
+/* Modal de selección de profesor */
+.modal-profesor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.modal-profesor-content {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 8px;
+  min-width: 320px;
+  box-shadow: 0 2px 16px rgba(0,0,0,0.2);
+}
+.modal-profesor-content ul {
+  list-style: none;
+  padding: 0;
+}
+.modal-profesor-content li {
+  margin-bottom: 0.5rem;
+}
+.modal-profesor-content button {
+  margin-right: 1rem;
+}
+.profesor-asignado {
+  color: #1976d2;
+  font-size: 0.9em;
+  margin-top: 0.2em;
+  display: block;
+}
+/* Celdas no seleccionadas (vacías) en rojo */
+.celda-vacia {
+  background-color: #ffdddd !important;
+  border: 1px solid #e57373 !important;
+}
+
+/* Celdas seleccionadas en verde */
+.celda-seleccionada {
+  background-color: #e0ffe0 !important;
+  border: 1px solid #81c784 !important;
+}
+/* Contenedor principal */
+.horario-container {
+  max-width: 1100px;
+  margin: 2rem auto;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  padding: 2rem 2.5rem;
+}
+.selector-seccion {
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+.selector-seccion label {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+.selector-seccion select {
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  border: 1px solid #1976d2;
+  font-size: 1rem;
+}
+.tabla-horario-wrapper {
+  overflow-x: auto;
+}
+.tabla-horario {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+.tabla-horario th, .tabla-horario td {
+  border: 1px solid #1976d2;
+  text-align: center;
+  padding: 0.5rem 0.3rem;
+  min-width: 120px;
+}
+.bloque-header {
+  background: #0d47a1;
+  color: #fff;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.dia-header {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 500;
+}
+.bloque-col {
+  background: #e3f2fd;
+  font-weight: 600;
+}
+.especial-recreo, .recreo-label {
+  background: #43a047 !important;
+  color: #fff !important;
+  font-weight: bold;
+}
+.especial-almuerzo, .almuerzo-label {
+  background: #d32f2f !important;
+  color: #fff !important;
+  font-weight: bold;
+}
+.acciones-horario {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-end;
+  margin-top: 1.5rem;
+}
+.btn-guardar, .btn-limpiar {
+  padding: 0.6rem 1.5rem;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+.btn-guardar {
+  background: #1976d2;
+  color: #fff;
+  font-weight: 600;
+}
+.btn-limpiar {
+  background: #e0e0e0;
+  color: #333;
+  font-weight: 500;
+}

@@ -1,0 +1,116 @@
+.container {
+  margin: 2rem auto;
+  max-width: 900px;
+}
+mat-form-field {
+  width: 100%;
+}
+.mat-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.mat-card-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--mat-primary);
+  letter-spacing: 0.5px;
+}
+
+.table-responsive {
+  margin-top: 1rem;
+}
+
+.mat-table {
+  border-radius: 12px;
+  overflow: hidden;
+  background: #fafbfc;
+}
+
+.mat-header-row, .mat-header-cell {
+  background: #e3f2fd;
+  color: #1565c0;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.mat-row {
+  transition: background 0.2s;
+}
+
+.mat-row:hover {
+  background: #e3f2fd33;
+}
+
+.mat-cell, .mat-header-cell {
+  padding: 12px 8px;
+}
+
+.badge {
+  font-size: 0.95em;
+  padding: 0.35em 0.8em;
+  border-radius: 12px;
+}
+
+mat-paginator {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+/* Icon Button Styles */
+.mat-icon-button {
+  transition: all 0.2s ease-in-out;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+}
+
+.mat-icon-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mat-icon-button[color="primary"] {
+  color: #1976d2;
+}
+
+.mat-icon-button[color="primary"]:hover {
+  background-color: rgba(25, 118, 210, 0.1);
+}
+
+.mat-icon-button[color="accent"] {
+  color: #ff4081;
+}
+
+.mat-icon-button[color="accent"]:hover {
+  background-color: rgba(255, 64, 129, 0.1);
+}
+
+.mat-icon-button[color="warn"] {
+  color: #f44336;
+}
+
+.mat-icon-button[color="warn"]:hover {
+  background-color: rgba(244, 67, 54, 0.1);
+}
+
+/* Table action buttons container */
+.table-actions {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 768px) {
+  .mat-header-cell, .mat-cell {
+    font-size: 0.95rem;
+    padding: 8px 4px;
+  }
+  .mat-card-title {
+    font-size: 1.3rem;
+  }
+}

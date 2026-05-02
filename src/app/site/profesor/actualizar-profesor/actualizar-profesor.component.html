@@ -1,0 +1,78 @@
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Actualización de profesores</h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <a type="button" class="btn btn-sm btn-outline-danger" routerLink="/profesor/listar">
+      <i class="bi bi-backspace"></i>
+      Regresar al listado
+    </a>
+  </div>
+</div>
+<div class="card">
+  <div class="card-header">
+    Ingrese los valores requeridos. <span class="text-danger">*</span>
+  </div>
+  <div class="card-body">
+    <form [formGroup]="formulario" (ngSubmit)="guardar()">
+      <div class="row">
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Identificación *</mat-label>
+            <input matInput formControlName="identificacion" required placeholder="Ingrese la identificación...">
+            <mat-error *ngIf="formulario.get('identificacion')?.invalid && (formulario.get('identificacion')?.touched || formulario.get('identificacion')?.dirty)">
+              La identificación es requerida.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Teléfono *</mat-label>
+            <input matInput formControlName="telefono" required placeholder="Ingrese el número de teléfono...">
+            <mat-error *ngIf="formulario.get('telefono')?.invalid && (formulario.get('telefono')?.touched || formulario.get('telefono')?.dirty)">
+              El teléfono es requerido.
+            </mat-error>
+          </mat-form-field>
+        </div>
+
+        
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Nombre *</mat-label>
+            <input matInput formControlName="nombre" required placeholder="Ingrese el nombre...">
+            <mat-error *ngIf="formulario.get('nombre')?.invalid && (formulario.get('nombre')?.touched || formulario.get('nombre')?.dirty)">
+              El nombre es requerido.
+            </mat-error>
+          </mat-form-field>
+        </div>
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Apellidos *</mat-label>
+            <input matInput formControlName="apellidos" required placeholder="Ingrese los apellidos...">
+            <mat-error *ngIf="formulario.get('apellidos')?.invalid && (formulario.get('apellidos')?.touched || formulario.get('apellidos')?.dirty)">
+              Los apellidos son requeridos.
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+        <div class="col-md-6">
+          <mat-form-field appearance="outline" class="w-100 mb-3">
+            <mat-label>Correo *</mat-label>
+            <input matInput type="email" formControlName="correo" required placeholder="Ingrese el correo...">
+            <mat-error *ngIf="formulario.get('correo')?.invalid && (formulario.get('correo')?.touched || formulario.get('correo')?.dirty)">
+              El correo es requerido y debe ser válido.
+            </mat-error>
+          </mat-form-field>
+        </div>
+        
+      </div>
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button mat-raised-button color="primary" class="me-md-2" type="submit">
+          <i class="bi bi-floppy"></i> Guardar
+        </button>
+        <button mat-raised-button color="warn" type="reset">
+          <i class="bi bi-x-circle"></i> Limpiar
+        </button>
+      </div>
+    </form>
+  </div>
+</div> 

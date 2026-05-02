@@ -1,0 +1,26 @@
+.mat-card {
+  border-radius: 18px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+.mat-card-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--mat-primary);
+  letter-spacing: 0.5px;
+}
+
+.mat-form-field {
+  margin-bottom: 1rem;
+}
+
+.mat-button, .mat-raised-button {
+  margin-left: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .mat-card-title {
+    font-size: 1.3rem;
+  }
+} 

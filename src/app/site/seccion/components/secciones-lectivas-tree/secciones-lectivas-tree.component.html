@@ -1,0 +1,62 @@
+<div class="tab-content">
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem; gap: 0.5rem;">
+    <button mat-raised-button color="primary" (click)="abrirDialogoCrearSeccionLectiva()">
+      <mat-icon>add</mat-icon>
+      Crear Sección Lectiva
+    </button>
+    <button mat-stroked-button color="primary" (click)="cargarSeccionesLectivas()">
+      <mat-icon>refresh</mat-icon>
+      Recargar
+    </button>
+  </div>
+
+  <mat-card class="mb-4">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="me-2">account_tree</mat-icon>
+        Secciones Lectivas por Año
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-accordion multi>
+        <mat-expansion-panel *ngFor="let grupo of grupos; trackBy: trackByGrupo" class="mb-2">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="me-2">calendar_today</mat-icon>
+              Año {{ grupo.anio }}
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ grupo.secciones.length }} sección{{ grupo.secciones.length !== 1 ? 'es' : '' }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <div class="row">
+            <div *ngFor="let s of grupo.secciones; trackBy: trackBySeccionLectiva" class="col-md-6 col-lg-4 mb-3">
+              <mat-card class="h-100">
+                <mat-card-content class="d-flex justify-content-between align-items-center">
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1">{{ s.nombre_seccion }}</h6>
+                    <small class="text-muted">ID: {{ s.id_seccion_lectiva }}</small>
+                  </div>
+                  <div class="node-actions">
+                    <button mat-icon-button color="primary" (click)="mostrarEstudiantes(s)" matTooltip="Ver estudiantes">
+                      <mat-icon>groups</mat-icon>
+                    </button>
+                    <button mat-icon-button color="accent" (click)="abrirDialogoAsignarEstudiantes(s)" matTooltip="Asignar estudiantes">
+                      <mat-icon>person_add</mat-icon>
+                    </button>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+      <div *ngIf="grupos.length === 0" class="text-center py-4">
+        <mat-icon style="font-size: 48px; color: #ccc;">school</mat-icon>
+        <p style="color: #666; margin-top: 1rem;">No hay secciones lectivas registradas</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div> 

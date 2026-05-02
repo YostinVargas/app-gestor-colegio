@@ -1,0 +1,99 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header class="d-flex justify-content-between align-items-center" style="display: flex; justify-content: space-between; align-items: center;">
+      <mat-card-title>Reportes de Asistencia</mat-card-title>
+      <button mat-raised-button color="primary" [routerLink]="['/reporte/registrar']">
+        <mat-icon>add</mat-icon>
+        Nuevo Reporte
+      </button>
+    </mat-card-header>
+    <mat-card-content>
+      <div style="margin-bottom: 1.8rem;"></div>
+      
+      <!-- Filtros avanzados -->
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1rem;">
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Fecha</mat-label>
+          <input matInput type="date" [(ngModel)]="filtroFecha" (change)="aplicarFiltros()">
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Materia</mat-label>
+          <input matInput [(ngModel)]="filtroMateria" (keyup)="aplicarFiltros()" placeholder="Filtrar por materia...">
+        </mat-form-field>
+        
+        <mat-form-field appearance="outline">
+          <mat-label>Profesor</mat-label>
+          <input matInput [(ngModel)]="filtroProfesor" (keyup)="aplicarFiltros()" placeholder="Filtrar por profesor...">
+        </mat-form-field>
+        
+        <button mat-stroked-button (click)="limpiarFiltros()" style="height: 56px;">
+          <mat-icon>clear</mat-icon>
+          Limpiar Filtros
+        </button>
+      </div>
+
+      <div class="table-responsive">
+        <table mat-table [dataSource]="dataSource" class="mat-elevation-z8 w-100">
+          <ng-container matColumnDef="id_reporte">
+            <th mat-header-cell *matHeaderCellDef> # Reporte </th>
+            <td mat-cell *matCellDef="let reporte"> {{ reporte.id_reporte }} </td>
+          </ng-container>
+          
+          <ng-container matColumnDef="fecha">
+            <th mat-header-cell *matHeaderCellDef> Fecha </th>
+            <td mat-cell *matCellDef="let reporte"> 
+              {{ reporte.fecha | date:'dd/MM/yyyy' }} 
+            </td>
+          </ng-container>
+          
+          <ng-container matColumnDef="leccion">
+            <th mat-header-cell *matHeaderCellDef> Lección </th>
+            <td mat-cell *matCellDef="let reporte"> {{ reporte.id_reporte }} </td>
+          </ng-container>
+          
+          <ng-container matColumnDef="materia">
+            <th mat-header-cell *matHeaderCellDef> Materia </th>
+            <td mat-cell *matCellDef="let reporte"> {{ reporte.materia }} </td>
+          </ng-container>
+          
+          <ng-container matColumnDef="profesor">
+            <th mat-header-cell *matHeaderCellDef> Profesor </th>
+            <td mat-cell *matCellDef="let reporte"> {{ reporte.profesor }} </td>
+          </ng-container>
+          
+          <ng-container matColumnDef="seccion">
+            <th mat-header-cell *matHeaderCellDef> Sección </th>
+            <td mat-cell *matCellDef="let reporte"> {{ reporte.seccion_lectiva }} </td>
+          </ng-container>
+          
+          <ng-container matColumnDef="acciones">
+            <th mat-header-cell *matHeaderCellDef> Acciones </th>
+            <td mat-cell *matCellDef="let reporte">
+              <button mat-icon-button color="primary" (click)="verDetalleReporte(reporte.id_reporte)" 
+                      matTooltip="Ver detalle">
+                <mat-icon>visibility</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="eliminarReporte(reporte.id_reporte)" 
+                      matTooltip="Eliminar">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </ng-container>
+          
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+        </table>
+        
+        <mat-paginator [pageSizeOptions]="[5, 10, 20, 50]" showFirstLastButtons></mat-paginator>
+      </div>
+      
+      <!-- Mensaje cuando no hay datos -->
+      <div *ngIf="dataSource.data.length === 0" style="text-align: center; padding: 2rem;">
+        <mat-icon style="font-size: 48px; color: #ccc;">assignment</mat-icon>
+        <p style="color: #666; margin-top: 1rem;">No hay reportes de asistencia disponibles</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div> 

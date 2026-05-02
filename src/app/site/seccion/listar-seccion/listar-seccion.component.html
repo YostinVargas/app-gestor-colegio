@@ -1,0 +1,86 @@
+
+        <div class="container mt-4">
+          <mat-card>
+            <mat-card-header class="d-flex justify-content-between align-items-center" style="display: flex; justify-content: space-between; align-items: center;">
+              <mat-card-title>Secciones</mat-card-title>
+            </mat-card-header>
+            <mat-card-content>
+              <mat-tab-group>
+                <!-- Pestaña de Secciones Básicas -->
+                <mat-tab label="Secciones Básicas">
+                  <div class="tab-content">
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                      <button mat-raised-button color="primary" [routerLink]="['/seccion/guardar']">
+                        <mat-icon>add</mat-icon>
+                        Agregar Sección
+                      </button>
+                    </div>
+                    <mat-card class="mb-4">
+                      <mat-card-header>
+                        <mat-card-title>Secciones Básicas</mat-card-title>
+                      </mat-card-header>
+                      <mat-card-content>
+                        <mat-tree [dataSource]="dataSourceTree" [treeControl]="treeControl">
+                          <!-- Nodo padre (Grado) -->
+                          <mat-tree-node *matTreeNodeDef="let node; when: hasChild" matTreeNodePadding>
+                            <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'expandir ' + node.name">
+                              <mat-icon>
+                                {{treeControl.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                              </mat-icon>
+                            </button>
+                            <strong>{{ node.name }}</strong>
+                          </mat-tree-node>
+                          <!-- Nodo hoja (Sección) -->
+                          <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+                            <span>{{ node.seccion }}</span>
+                          </mat-tree-node>
+                        </mat-tree>
+                      </mat-card-content>
+                    </mat-card>
+                  </div>
+                </mat-tab>
+                <!-- Pestaña de Secciones Lectivas -->
+                <mat-tab label="Secciones Lectivas">
+                  <div class="tab-content">
+                    <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem;">
+                      <button mat-raised-button color="primary" (click)="abrirDialogoCrearSeccionLectiva()">
+                        <mat-icon>add</mat-icon>
+                        Crear Sección Lectiva
+                      </button>
+                    </div>
+                    <mat-card class="mb-4">
+                      <mat-card-header>
+                        <mat-card-title>Secciones Lectivas</mat-card-title>
+                      </mat-card-header>
+                      <mat-card-content>
+                        <mat-tree [dataSource]="dataSourceTreeLectivas" [treeControl]="treeControlLectivas">
+                          <!-- Nodo padre (Año) -->
+                          <mat-tree-node *matTreeNodeDef="let node; when: hasChildLectivas" matTreeNodePadding>
+                            <button mat-icon-button matTreeNodeToggle [attr.aria-label]="'expandir ' + node.name">
+                              <mat-icon>
+                                {{treeControlLectivas.isExpanded(node) ? 'expand_more' : 'chevron_right'}}
+                              </mat-icon>
+                            </button>
+                            <strong>{{ node.name }}</strong>
+                          </mat-tree-node>
+                          <!-- Nodo hoja (Sección lectiva) -->
+                          <mat-tree-node *matTreeNodeDef="let node" matTreeNodePadding>
+                            <span>{{ node.nombre_seccion }}</span>
+                            <div class="node-actions">
+                              <button mat-icon-button color="primary" (click)="mostrarEstudiantes(node)" matTooltip="Ver estudiantes">
+                                <mat-icon>groups</mat-icon>
+                              </button>
+                              <button mat-icon-button color="accent" (click)="abrirDialogoAsignarEstudiantes(node)" matTooltip="Asignar estudiantes">
+                                <mat-icon>person_add</mat-icon>
+                              </button>
+                            </div>
+                          </mat-tree-node>
+                        </mat-tree>
+                      </mat-card-content>
+                    </mat-card>
+                  </div>
+                </mat-tab>
+              </mat-tab-group>
+            </mat-card-content>
+          </mat-card>
+        </div>

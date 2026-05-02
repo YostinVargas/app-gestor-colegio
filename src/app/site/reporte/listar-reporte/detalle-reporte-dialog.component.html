@@ -1,0 +1,88 @@
+<div class="dialog-container large-dialog">
+  <div class="dialog-header">
+    <h2 mat-dialog-title>
+      <mat-icon>assignment</mat-icon>
+      Detalle del Reporte #{{ data.reporte.id_reporte }}
+    </h2>
+    <div class="header-actions">
+      <button mat-icon-button (click)="onClose()">
+        <mat-icon>close</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <mat-dialog-content class="large-content">
+    <!-- Información general del reporte -->
+    <div class="reporte-info">
+      <div class="info-grid">
+        <div class="info-item">
+          <strong>Fecha:</strong> {{ data.reporte.fecha | date:'dd/MM/yyyy' }}
+        </div>
+        <div class="info-item">
+          <strong>Materia:</strong> {{ data.reporte.materia }}
+        </div>
+        <div class="info-item">
+          <strong>Profesor:</strong> {{ data.reporte.profesor }}
+        </div>
+        <div class="info-item">
+          <strong>Sección:</strong> {{ data.reporte.seccion_lectiva }}
+        </div>
+        <div class="info-item">
+          <strong>Día:</strong> {{ data.reporte.dia_semana }}
+        </div>
+        <div class="info-item">
+          <strong>Bloque:</strong> {{ data.reporte.bloque_horario }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabla de estudiantes -->
+    <div class="estudiantes-section">
+      <h3>Lista de Estudiantes ({{ data.detalles?.length || 0 }} estudiantes)</h3>
+      
+      <table mat-table [dataSource]="data.detalles" class="mat-elevation-z2 w-100">
+
+        <ng-container matColumnDef="identificacion">
+          <th mat-header-cell *matHeaderCellDef> Identificación </th>
+          <td mat-cell *matCellDef="let detalle"> {{ detalle.identificacion }} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="nombre_completo">
+          <th mat-header-cell *matHeaderCellDef> Nombre Completo </th>
+          <td mat-cell *matCellDef="let detalle"> {{ detalle.nombre_completo }} </td>
+        </ng-container>
+
+
+        <ng-container matColumnDef="tipo_asistencia">
+          <th mat-header-cell *matHeaderCellDef> Asistencia </th>
+          <td mat-cell *matCellDef="let detalle">
+            <span [ngClass]="getTipoAsistenciaClass(detalle.tipo_asistencia)">
+              {{ detalle.tipo_asistencia }}
+            </span>
+          </td>
+        </ng-container>
+
+        <ng-container matColumnDef="acciones">
+          <th mat-header-cell *matHeaderCellDef> Modificar </th>
+          <td mat-cell *matCellDef="let detalle" class="d-flex align-items-center gap-2">
+            <mat-form-field appearance="fill" style="width: 140px;">
+              <mat-select [value]="detalle.tipo_asistencia" (selectionChange)="onTipoAsistenciaChange(detalle, $event.value)">
+                <mat-option *ngFor="let tipo of tiposAsistencia" [value]="tipo.nombre">{{ tipo.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+            <button mat-icon-button color="primary" [disabled]="!detalle.cambioPendiente" (click)="guardarCambioAsistencia(detalle)" matTooltip="Guardar cambio">
+              <mat-icon>save</mat-icon>
+            </button>
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+      </table>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button mat-button (click)="onClose()">Cerrar</button>
+  </mat-dialog-actions>
+</div> 

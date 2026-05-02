@@ -1,0 +1,90 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header class="d-flex justify-content-between align-items-center">
+      <mat-card-title>
+        <mat-icon class="me-2">school</mat-icon>
+        Secciones Lectivas
+        <span class="text-muted ms-2">({{ obtenerTotalSecciones() }} total)</span>
+      </mat-card-title>
+      <div>
+        <button 
+          mat-icon-button 
+          (click)="recargar()" 
+          [disabled]="loading"
+          matTooltip="Recargar secciones">
+          <mat-icon>refresh</mat-icon>
+        </button>
+        <button mat-raised-button color="primary" routerLink="/horario/guardar">
+          <mat-icon>add</mat-icon>
+          Ir a Guardar Horario
+        </button>
+      </div>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <!-- Loading spinner -->
+      <app-loading *ngIf="loading" message="Cargando secciones..."></app-loading>
+
+      <!-- Error message -->
+      <app-error 
+        *ngIf="error && !loading" 
+        [message]="error"
+        (onRetry)="recargar()">
+      </app-error>
+
+      <!-- Secciones agrupadas por año -->
+      <div *ngIf="!loading && !error && seccionesPorAnio.length > 0">
+        <mat-expansion-panel *ngFor="let grupo of seccionesPorAnio" class="mb-2">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="me-2">school</mat-icon>
+              Año {{ grupo.anio }}
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ grupo.secciones.length }} sección{{ grupo.secciones.length !== 1 ? 'es' : '' }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+          
+          <div class="row">
+            <div *ngFor="let seccion of grupo.secciones" class="col-md-6 col-lg-4 mb-3">
+              <mat-card class="h-100 seccion-card">
+                <mat-card-content class="d-flex justify-content-between align-items-center">
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1">{{ seccion.nombre_seccion }}</h6>
+                    <small class="text-muted">ID: {{ seccion.id_seccion_lectiva }}</small>
+                  </div>
+                  <div class="d-flex align-items-center">
+                    <!-- Loading spinner para horario específico -->
+                    <mat-spinner 
+                      *ngIf="estaCargandoHorario(seccion)" 
+                      diameter="20" 
+                      class="me-2">
+                    </mat-spinner>
+                    <button 
+                      mat-icon-button 
+                      color="primary" 
+                      (click)="verHorario(seccion)"
+                      [disabled]="loading || estaCargandoHorario(seccion)"
+                      matTooltip="Ver horario de {{ seccion.nombre_seccion }}">
+                      <mat-icon>calendar_month</mat-icon>
+                    </button>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </div>
+
+      <!-- No hay secciones -->
+      <div *ngIf="!loading && !error && seccionesPorAnio.length === 0" class="text-center py-4">
+        <mat-icon style="font-size: 48px; color: #ccc;">school</mat-icon>
+        <p style="color: #666; margin-top: 1rem;">No hay secciones lectivas disponibles</p>
+        <button mat-raised-button color="primary" (click)="recargar()">
+          <mat-icon>refresh</mat-icon>
+          Reintentar
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

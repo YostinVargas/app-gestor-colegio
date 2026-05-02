@@ -1,0 +1,112 @@
+<!-- Modal de selección de profesor -->
+<div class="modal-profesor" *ngIf="mostrarModalProfesor">
+  <div class="modal-profesor-content">
+    <h3>Seleccione un profesor para la materia</h3>
+    <ul>
+      <li *ngFor="let prof of profesoresMateria">
+        <label>
+          <input type="radio" name="profesor" [value]="prof.id_profesor" [(ngModel)]="seleccionProfesor">
+          {{ prof.nombre }} ({{ prof.identificacion }})
+        </label>
+      </li>
+    </ul>
+    <button (click)="confirmarProfesor()" [disabled]="!seleccionProfesor">Confirmar</button>
+    <button (click)="mostrarModalProfesor = false">Cancelar</button>
+  </div>
+</div>
+
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+  <h1 class="h2">Guardar Horario</h1>
+  <div class="btn-toolbar mb-2 mb-md-0">
+    <a type="button" class="btn btn-sm btn-outline-danger" routerLink="/horario/listar">
+      <i class="bi bi-backspace"></i>
+      Regresar al listado
+    </a>
+  </div>
+</div>
+<div class="horario-container">
+  
+  <div class="selector-seccion">
+    <label for="seccion">Sección lectiva:</label>
+    <select id="seccion" [(ngModel)]="seccionSeleccionada">
+      <option *ngFor="let seccion of secciones" [value]="seccion.id_seccion_lectiva">{{ seccion.nombre_seccion }}</option>
+    </select>
+  </div>
+  <div class="tabla-horario-wrapper">
+    <table class="tabla-horario">
+      <thead>
+        <tr>
+          <th class="bloque-header">Bloque</th>
+          <th *ngFor="let dia of dias" class="dia-header">{{ dia }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let bloque of bloques">
+          <td class="bloque-col" [ngClass]="{'especial-recreo': bloque.especial === 'recreo', 'especial-almuerzo': bloque.especial === 'almuerzo'}">
+            {{ bloque.hora }}
+            <span *ngIf="bloque.especial === 'recreo'">Recreo</span>
+            <span *ngIf="bloque.especial === 'almuerzo'">Almuerzo</span>
+          </td>
+          <ng-container *ngFor="let dia of dias">
+            <td [ngClass]="{
+                  'especial-recreo': bloque.especial === 'recreo',
+                  'especial-almuerzo': bloque.especial === 'almuerzo',
+                  'celda-vacia': !bloque.especial && !horario[bloque.id][dia],
+                  'celda-seleccionada': !bloque.especial && horario[bloque.id][dia],
+                  'celda-conflicto': !bloque.especial && isCeldaConflicto(bloque.id, dia)
+                }" [attr.aria-label]="isCeldaConflicto(bloque.id, dia) ? 'Celda en conflicto' : null">
+              <ng-container *ngIf="!bloque.especial">
+                <select [(ngModel)]="horario[bloque.id][dia]" (change)="onMateriaChange(bloque.id, dia)">
+                  <option [ngValue]="null">-- Sin asignar --</option>
+                  <option *ngFor="let materia of materias" [ngValue]="materia.id_materia">{{ materia.nombre }}</option>
+                </select>
+                <div *ngIf="profesoresPorCelda && profesoresPorCelda[bloque.id] && profesoresPorCelda[bloque.id][dia]">
+                  <small class="profesor-asignado">
+                    Profesor: {{ getNombreProfesor(bloque.id, dia) }}
+                  </small>
+                </div>
+              </ng-container>
+              <ng-container *ngIf="bloque.especial === 'recreo'">
+                <span class="recreo-label">Recreo</span>
+              </ng-container>
+              <ng-container *ngIf="bloque.especial === 'almuerzo'">
+                <span class="almuerzo-label">Almuerzo</span>
+              </ng-container>
+            </td>
+          </ng-container>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="row mt-3">
+    <div class="col-12 d-flex justify-content-end gap-2">
+      
+      <button type="button" mat-stroked-button color="primary" (click)="limpiar()">
+        <mat-icon>clear</mat-icon>
+        Limpiar
+      </button>
+      <button type="button" mat-raised-button color="primary" (click)="guardar()">
+        <mat-icon>save</mat-icon>
+        Guardar
+      </button>
+    </div>
+  </div>
+
+  <div class="referencia-horarios">
+    <h3>Referencia de Recreos y Almuerzos</h3>
+    <div class="referencia-recreos">
+      <strong>Recreos:</strong>
+      <ul>
+        <li>09:00 AM - 09:20 AM</li>
+        <li>02:10 PM - 02:30 PM</li>
+      </ul>
+    </div>
+    <div class="referencia-almuerzos">
+      <strong>Almuerzo:</strong>
+      <ul>
+        <li>11:20 AM - 12:10 PM</li>
+      </ul>
+    </div>
+  </div>
+
+</div>

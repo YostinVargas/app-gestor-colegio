@@ -1,0 +1,40 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Actualizar Sección</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form>
+        <!-- <mat-form-field appearance="outline" class="w-100 mb-3">
+          <mat-label>Grado</mat-label>
+          <mat-select [(ngModel)]="seccion.id_grado" name="grado" required>
+            <mat-option *ngFor="let grado of grados" [value]="grado.id_grado">
+              {{ grado.nombre }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field> -->
+
+        <!--
+        <mat-form-field appearance="outline" class="w-100 mb-3">
+          <mat-label>Número de Sección</mat-label>
+          <mat-select [(ngModel)]="seccion.id_numero_seccion" name="numeroSeccion" required>
+            <mat-option *ngFor="let numero of numerosSeccion" [value]="numero.id_numero_seccion">
+              {{ numero.numero }}
+            </mat-option>
+          </mat-select>
+        </mat-form-field> -->
+
+        <div class="d-flex gap-3">
+          <button mat-raised-button color="primary" (click)="actualizar()">
+            <mat-icon>save</mat-icon>
+            Actualizar
+          </button>
+          <button mat-stroked-button (click)="cancelar()">
+            <mat-icon>cancel</mat-icon>
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div>

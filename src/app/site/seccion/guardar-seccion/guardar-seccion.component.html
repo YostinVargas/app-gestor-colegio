@@ -1,0 +1,41 @@
+<div class="container mt-4">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title>Guardar Sección</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form (ngSubmit)="guardar()" #seccionForm="ngForm">
+        <div class="row">
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Grado</mat-label>
+              <mat-select [(ngModel)]="seccion.id_grado" name="id_grado" required>
+                <mat-option *ngFor="let grado of grados" [value]="grado.id_grado">{{ grado.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+          <div class="col-md-6">
+            <mat-form-field appearance="outline" class="w-100">
+              <mat-label>Número de Sección</mat-label>
+              <mat-select [(ngModel)]="seccion.id_numero_seccion" name="id_numero_seccion" required>
+                <mat-option *ngFor="let num of numerosSeccion" [value]="num.id_numero_seccion">{{ num.nombre }}</mat-option>
+              </mat-select>
+            </mat-form-field>
+          </div>
+        </div>
+        <div class="row mt-3">
+          <div class="col-12 d-flex justify-content-end gap-2">
+            <button type="button" mat-button (click)="cancelar()">
+              <mat-icon>cancel</mat-icon>
+              Cancelar
+            </button>
+            <button type="submit" mat-raised-button color="primary">
+              <mat-icon>save</mat-icon>
+              Guardar
+            </button>
+          </div>
+        </div>
+      </form>
+    </mat-card-content>
+  </mat-card>
+</div> 

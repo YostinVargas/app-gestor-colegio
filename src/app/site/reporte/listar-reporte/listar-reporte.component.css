@@ -1,0 +1,103 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.mat-elevation-z8 {
+  border-radius: 8px;
+}
+
+.asistencia-badge {
+  background-color: #e3f2fd;
+  color: #1976d2;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.estado-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.estado-badge.activo {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.estado-badge.inactivo {
+  background-color: #ffebee;
+  color: #c62828;
+}
+
+/* Estilos para los filtros */
+.mat-form-field {
+  margin-bottom: 0;
+}
+
+/* Estilos para la tabla */
+.mat-table {
+  width: 100%;
+}
+
+.mat-header-cell {
+  font-weight: 600;
+  color: #333;
+  background-color: #f5f5f5;
+}
+
+.mat-cell {
+  padding: 8px 16px;
+}
+
+/* Estilos para los botones de acción */
+.mat-icon-button {
+  margin: 0 2px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  
+  .mat-card-header {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .displayedColumns {
+    font-size: 0.875rem;
+  }
+}
+
+/* Estilos para el mensaje de no datos */
+.no-data {
+  text-align: center;
+  padding: 3rem;
+  color: #666;
+}
+
+.no-data mat-icon {
+  font-size: 64px;
+  width: 64px;
+  height: 64px;
+  color: #ccc;
+}
+
+/* Animaciones */
+.mat-row:hover {
+  background-color: #f8f9fa;
+}
+
+.mat-icon-button:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+} 

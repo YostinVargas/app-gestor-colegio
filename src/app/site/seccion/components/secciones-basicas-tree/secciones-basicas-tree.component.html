@@ -1,0 +1,54 @@
+<div class="tab-content">
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 1rem; gap: 0.5rem;">
+    <button mat-stroked-button color="primary" (click)="cargarSecciones()">
+      <mat-icon>refresh</mat-icon>
+      Recargar
+    </button>
+    <button mat-raised-button color="primary" [routerLink]="['/seccion/guardar']">
+      <mat-icon>add</mat-icon>
+      Agregar Sección
+    </button>
+  </div>
+
+  <mat-card class="mb-4">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon class="me-2">account_tree</mat-icon>
+        Secciones Básicas por Grado
+      </mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <mat-accordion multi>
+        <mat-expansion-panel *ngFor="let grupo of grupos; trackBy: trackByGrado">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon class="me-2">school</mat-icon>
+              Grado {{ grupo.grado }}
+            </mat-panel-title>
+            <mat-panel-description>
+              {{ grupo.secciones.length }} sección{{ grupo.secciones.length !== 1 ? 'es' : '' }}
+            </mat-panel-description>
+          </mat-expansion-panel-header>
+
+          <div class="row">
+            <div *ngFor="let s of grupo.secciones; trackBy: trackBySeccion" class="col-md-6 col-lg-4 mb-3">
+              <mat-card class="h-100">
+                <mat-card-content class="d-flex justify-content-between align-items-center">
+                  <div class="flex-grow-1">
+                    <h6 class="mb-1">{{ s.seccion }}</h6>
+                    <small class="text-muted">ID: {{ s.id_seccion }}</small>
+                  </div>
+                </mat-card-content>
+              </mat-card>
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-accordion>
+
+      <div *ngIf="grupos.length === 0" class="text-center py-4">
+        <mat-icon style="font-size: 48px; color: #ccc;">school</mat-icon>
+        <p style="color: #666; margin-top: 1rem;">No hay secciones básicas registradas</p>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div> 

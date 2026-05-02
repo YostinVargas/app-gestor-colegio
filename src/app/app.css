@@ -1,0 +1,26 @@
+body, html {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+.container-fluid {
+  min-height: 100vh;
+  background: #f8f9fa;
+}
+
+nav {
+  min-height: 100vh;
+  background: #fff;
+  border-right: 1px solid #e0e0e0;
+}
+
+main {
+  background: #f8f9fa;
+}
+
+@media (max-width: 767.98px) {
+  nav {
+    min-height: auto;
+  }
+} 
